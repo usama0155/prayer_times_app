@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:prayer_times_app/notification_service.dart';
 import 'package:prayer_times_app/prayer_hero_card.dart';
 import 'package:prayer_times_app/prayer_list.dart';
 import 'package:prayer_times_app/prayer_times_provider.dart';
@@ -71,24 +70,6 @@ class _HomePageState extends ConsumerState<HomePage>
                   timeRemaining: timeRemaining,
                   readableDate: readableDate,
                   hijriDate: hijriDate,
-                ),
-                IconButton(
-                  onPressed: () async {
-                    await NotificationService.scheduleNotification(
-                      id: 1,
-                      title: "Schedule Test",
-                      body: "This fired after 15 seconds",
-                      scheduledTime: DateTime.now().add(Duration(seconds: 10)),
-                    );
-
-                    final pending =
-                        await NotificationService.getPendingNotifications();
-                    print("Pending notifications: ${pending.length}");
-                    for (var n in pending) {
-                      print("ID: ${n.id}, Title: ${n.title}");
-                    }
-                  },
-                  icon: Icon(Icons.restore, color: Colors.red, size: 40),
                 ),
                 // Prayer List
                 PrayerList(
