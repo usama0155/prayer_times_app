@@ -1,16 +1,17 @@
 # Prayer Times App
 
-A Flutter app that shows accurate daily prayer times based on your live GPS location, with a real-time countdown to the next prayer.
+A Flutter app that shows accurate daily prayer times based on your live GPS location, with a real-time countdown to the next prayer and scheduled notifications for each prayer.
 
 ## Features
 
 - 📍 Automatic location detection via GPS
 - 🕌 Live prayer times fetched from the Aladhan API
 - ⏱️ Real-time countdown to the next prayer (updates every second)
+- 🔔 Scheduled notifications for all 5 daily prayers — heads-up alerts with lock-screen wake
 - 📅 Gregorian + Hijri date display
 - 🎨 Clean, minimal UI with highlighted "next prayer" indicator
 - 🛡️ Graceful error handling for denied permissions, disabled GPS, and network failures — each with a clear message and retry button
-- 🔄 Auto-refreshes prayer times when the app resumes after midnight
+- 🔄 Auto-refreshes prayer times and notification schedule when the app resumes after midnight
 
 ## Tech Stack
 
@@ -18,7 +19,7 @@ A Flutter app that shows accurate daily prayer times based on your live GPS loca
 - **Riverpod** (with code generation) — state management via `AsyncNotifier`
 - **Geolocator** — GPS location access
 - **HTTP** — API integration with Aladhan Prayer Times API
-- **flutter_local_notifications** + **timezone** — notification scheduling (see Known Issues)
+- **awesome_notifications** — scheduled, timezone-aware prayer notifications with exact alarm support
 
 ## Screenshots
 
@@ -28,21 +29,24 @@ A Flutter app that shows accurate daily prayer times based on your live GPS loca
 
 ## Architecture
 
-- `prayer_times_provider.dart` — handles GPS fetch, API call, and prayer time calculation logic (next prayer, countdown)
+- `prayer_times_provider.dart` — handles GPS fetch, API call, and prayer time calculation logic (next prayer, countdown), and triggers notification scheduling
+- `notification_service.dart` — manages notification channel setup, permissions, and scheduling all 5 daily prayer notifications via `NotificationCalendar`
 - `prayer_hero_card.dart` — displays the next prayer and live countdown
 - `prayer_list.dart` — displays all 5 daily prayers with highlighting
 - `home_page.dart` — composes the above widgets, manages app lifecycle for midnight refresh
 
-## Known Issues
+## Known Limitations
 
-Notification scheduling is fully implemented (permissions, timezone-aware scheduling, exact alarm handling) but currently blocked by a suspected platform-level `AlarmManager` issue in the `flutter_local_notifications` package — confirmed via extensive testing across both emulator and physical device (Pixel 7), and matches multiple open, unresolved reports in the package's GitHub issues. Investigating further for a future update.
+Notification scheduling is tied to the app being opened at least once per day — each time prayer times are fetched, that day's 5 notifications are scheduled fresh. If the app isn't opened for multiple consecutive days, notifications will go stale since there's no background process currently re-fetching times independently. A server-driven push notification system (Firebase Cloud Messaging) is planned for a future version to remove this dependency entirely.
 
-## Roadmap (v1.1)
+Initially built with `flutter_local_notifications`, which hit an unresolved `AlarmManager` scheduling issue reproducible on both emulator and physical device (Pixel 7), matching several open reports in that package's repo. Migrated to `awesome_notifications`, which resolved scheduling reliability.
 
+## Roadmap
+
+- [ ] Firebase Cloud Messaging for server-driven notifications (removes daily app-open dependency)
 - [ ] Qibla direction compass
 - [ ] Manual city search (in addition to GPS)
 - [ ] Hive-based caching for instant load + background refresh
-- [ ] Working notification reminders
 
 ## Getting Started
 
