@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:prayer_times_app/notification_service.dart';
 import 'package:prayer_times_app/prayer_hero_card.dart';
 import 'package:prayer_times_app/prayer_list.dart';
 import 'package:prayer_times_app/prayer_times_provider.dart';
