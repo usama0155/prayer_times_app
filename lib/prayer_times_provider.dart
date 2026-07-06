@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:prayer_times_app/notification_service.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
@@ -34,11 +35,11 @@ class PrayerTime extends _$PrayerTime {
     final readableDate = data['data']['date']['readable'];
     final hijriDate =
         "${hijri['day']} ${hijri['month']['en']} ${hijri['year']}";
-    return {
-      'timings': timings.map(((key, value) => MapEntry(key, value.toString()))),
-      'date': readableDate,
-      'hijri': hijriDate,
-    };
+    final timingsMap = timings.map(
+      ((key, value) => MapEntry(key, value.toString())),
+    );
+    await NotificationService.scheduleAllPrayers(timingsMap);
+    return {'timings': timingsMap, 'date': readableDate, 'hijri': hijriDate};
   }
 }
 
